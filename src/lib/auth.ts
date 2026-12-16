@@ -40,3 +40,16 @@ export function daysUntil(date: string) {
   t.setHours(0, 0, 0, 0);
   return Math.round((d.getTime() - t.getTime()) / 86400000);
 }
+
+export function formatDate(date: string) {
+  return new Intl.DateTimeFormat("uz-UZ", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(`${date}T00:00:00`));
+}
+
+export function formatDateTime(date: string) {
+  return new Intl.DateTimeFormat("uz-UZ", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(date));
+}
+
+export function formatMoney(value: number | null) {
+  if (value === null) return "—";
+  return `${new Intl.NumberFormat("uz-UZ").format(value)} so‘m`;
+}
