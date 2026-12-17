@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: FileLock2, t: "Xavfsiz hujjat ombori", d: "Har bir fayl shifrlangan, faqat siz kira oladigan shaxsiy omborda saqlanadi." },
+  { icon: FileLock2, t: "Xavfsiz hujjat ombori", d: "Fayllar faqat hisob egasi kira oladigan yopiq omborda saqlanadi." },
   { icon: FolderTree, t: "Kategoriyalar", d: "Shartnomalar, ishonchnomalar, aktlar — hammasi tartibli papkalarda." },
   { icon: CalendarClock, t: "Muddat nazorati", d: "Shartnoma tugashiga qancha qolganini bir qarashda ko'ring." },
   { icon: Bell, t: "Eslatmalar", d: "Muhim sanalarni hech qachon o'tkazib yubormang." },
@@ -30,8 +30,8 @@ const features = [
 
 const plans = [
   { n: "Start", p: "0", d: "Kichik jamoalar uchun sinov", f: ["50 ta hujjat", "Muddat nazorati", "Eslatmalar"] },
-  { n: "Biznes", p: "199 000", d: "O'sayotgan kompaniyalar uchun", f: ["Cheksiz hujjatlar", "Konsultatsiya so'rovlari", "Faoliyat tarixi", "Ustuvor yordam"], hot: true },
-  { n: "Yurist Pro", p: "349 000", d: "Professional kabinet", f: ["Mijozlar bilan ishlash", "Kengaytirilgan audit", "Shaxsiy menejer"] },
+  { n: "Biznes", p: "130 000", d: "O'sayotgan kompaniyalar uchun", f: ["Cheksiz hujjatlar", "Konsultatsiya so'rovlari", "Faoliyat tarixi", "Ustuvor yordam"], hot: true },
+  { n: "Yurist Pro", p: "130 000", d: "Professional kabinet", f: ["Mijozlar bilan ishlash", "Kengaytirilgan audit", "Shaxsiy menejer"] },
 ];
 
 function Index() {
@@ -94,19 +94,19 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-center font-display text-4xl font-semibold">Tariflar</h2>
-        <p className="mt-2 text-center text-muted-foreground">Oylik obuna, istalgan vaqtda bekor qilish mumkin</p>
+        <p className="mt-2 text-center text-muted-foreground">Tariflar tayyorlanmoqda. Onlayn to‘lov hali yoqilmagan.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {plans.map((p) => (
             <div key={p.n} className={`rounded-2xl border bg-card p-8 ${p.hot ? "border-primary shadow-gold" : "border-border"}`}>
               {p.hot && <span className="rounded-full bg-gold px-3 py-1 text-xs font-medium text-primary-foreground">Mashhur</span>}
               <h3 className="mt-4 font-display text-2xl">{p.n}</h3>
               <p className="text-sm text-muted-foreground">{p.d}</p>
-              <p className="mt-6"><span className="font-display text-4xl">{p.p}</span> <span className="text-sm text-muted-foreground">so'm / oy</span></p>
+              <p className="mt-6"><span className="font-display text-4xl">{p.p}</span> <span className="text-sm text-muted-foreground">so‘m / oy</span></p>
               <ul className="mt-6 space-y-2 text-sm">
                 {p.f.map((x) => <li key={x} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-primary" />{x}</li>)}
               </ul>
               <Button asChild className={`mt-8 w-full ${p.hot ? "bg-gold" : ""}`} variant={p.hot ? "default" : "outline"}>
-                <Link to="/auth" search={{ mode: "signup" }}>Tanlash</Link>
+                <Link to="/auth" search={{ mode: "signup" }}>Hisob yaratish</Link>
               </Button>
             </div>
           ))}

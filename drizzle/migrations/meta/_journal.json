@@ -8,6 +8,13 @@
       "when": 1796053789673,
       "tag": "0000_legalbox_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797502851506,
+      "tag": "0001_secure_signup_and_record_rules",
+      "breakpoints": true
     }
   ]
 }
